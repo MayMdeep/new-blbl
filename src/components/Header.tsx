@@ -1,9 +1,9 @@
 import { Button } from "./ui/button";
 import { Globe, Menu, X } from "lucide-react";
-import { Logo } from "./Logo";
 import { useLanguage } from "./LanguageContext";
 import { motion, AnimatePresence } from "motion/react";
 import { useState } from "react";
+import LogoImg from "../assets/Logo2.png"; // ⬅️ Import logo directly
 
 export function Header() {
   const { language, setLanguage, t, isRTL } = useLanguage();
@@ -33,13 +33,18 @@ export function Header() {
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
-            {/* Logo */}
+          <div className="flex items-center justify-between h-24"> 
+            {/* Logo Image */}
             <motion.div
               whileHover={{ scale: 1.05 }}
               transition={{ type: "spring", stiffness: 400, damping: 17 }}
+              className="flex items-center"
             >
-              <Logo />
+              <img 
+                src={LogoImg} 
+                alt="Belbalad Logo" 
+                className="w-22 h-20 object-contain" 
+              />
             </motion.div>
 
             {/* Desktop Navigation */}
@@ -67,10 +72,7 @@ export function Header() {
             {/* Actions */}
             <div className={`flex items-center ${isRTL ? 'space-x-reverse space-x-4' : 'space-x-4'}`}>
               {/* Language Toggle */}
-              <motion.div
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Button 
                   variant="ghost" 
                   size="sm" 
@@ -84,10 +86,7 @@ export function Header() {
 
               {/* Desktop Buttons */}
               <div className="hidden md:flex items-center space-x-3">
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button 
                     variant="outline" 
                     size="sm" 
@@ -97,10 +96,7 @@ export function Header() {
                   </Button>
                 </motion.div>
                 
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                   <Button 
                     className="bg-gradient-to-r from-damascus-gold to-aleppo-orange hover:from-aleppo-orange hover:to-damascus-gold text-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300" 
                     size="sm"
@@ -111,10 +107,7 @@ export function Header() {
               </div>
 
               {/* Mobile Menu Button */}
-              <motion.div
-                whileTap={{ scale: 0.95 }}
-                className="md:hidden"
-              >
+              <motion.div whileTap={{ scale: 0.95 }} className="md:hidden">
                 <Button 
                   variant="ghost" 
                   size="sm" 
@@ -151,6 +144,7 @@ export function Header() {
         </div>
       </motion.header>
 
+      
       {/* Mobile Menu Overlay */}
       <AnimatePresence>
         {isMenuOpen && (
