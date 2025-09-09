@@ -20,8 +20,8 @@ const translations = {
     'btn.addBusiness': 'إضافة عملك',
     
     // Hero Section
-    'hero.title': 'اكتشف أعمال',
-    'hero.titleHighlight': 'حيّك',
+    'hero.title': 'أحدث العروض ',
+    'hero.titleHighlight': 'قريبة منك',
     'hero.subtitle': 'منصة اكتشاف الأعمال المحلية التي تربط التجار السوريين بمجتمعاتهم',
     'hero.searchPlaceholder': 'ماذا تبحث عنه؟',
     'hero.locationPlaceholder': 'أين؟ (الحي)',
